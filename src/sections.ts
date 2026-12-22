@@ -104,7 +104,6 @@ export function buildDoctors(root: HTMLElement) {
 
 /* ---------- Koèsia-style band reveal: each section opens from a slightly inset, rounded band ---------- */
 export function bands(reduced: () => boolean) {
-  const top = document.querySelector<HTMLElement>('.top')!;
   const els = [...document.querySelectorAll<HTMLElement>('.band')];
   const heads = [...document.querySelectorAll<HTMLElement>('.roll')];
   const tick = () => {
@@ -117,11 +116,7 @@ export function bands(reduced: () => boolean) {
     const stack = document.elementsFromPoint(innerWidth / 2, 34) as HTMLElement[];
     const under = stack.find((e) => e.dataset?.ink);
     document.body.classList.toggle('ink-dark', under?.dataset.ink === 'dark');
-    // the header takes the colour of the section under it, so text never runs under the logo and links
-    const sec = stack.find((e) => e.matches?.('main > section, footer'));
-    let bg = sec ? (sec.dataset.hb || getComputedStyle(sec).backgroundColor) : '';
-    if (!sec || scrollY < 40 || sec.classList.contains('hero') || sec.classList.contains('inside')) bg = 'transparent';
-    top.style.background = bg;
+    // header stays transparent over every section (Daksh's choice); only its ink colour flips on light sections
   };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.4 });
