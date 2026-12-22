@@ -1,0 +1,27 @@
+{
+  "name": "pancancer-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "SINGLE=1 vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@types/matter-js": "^0.20.2",
+    "matter-js": "^0.20.0",
+    "three": "^0.188.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

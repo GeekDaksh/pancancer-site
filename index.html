@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pan-Cancer: read the genes</title>
+<meta name="claude:search" content="A colourful scrolling demo for a pan-cancer gene classifier: a living 3D cell, drawn like a stained cell under a microscope, floats over huge capital letters; further down, a scroll story dives into the nucleus where a DNA helix is copied into RNA, then gene, result and trust sections, sequencing-read strips drift past, and picking a cancer type floods the section in that tissue's colour while the title rolls to the new name. The footer piles little cells on a giant wordmark. Styled like a premium product launch page.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<meta name="theme-color" content="#5A1834">
+<meta property="og:title" content="Pan-Cancer: read the genes">
+<meta property="og:description" content="Research demo: a genetic algorithm and an attention model name 33 cancer types from gene expression. Not a medical test.">
+<meta name="description" content="Research demo: a genetic algorithm and an attention model name 33 cancer types from gene expression. Not a medical test.">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">Pan-Cancer</a>
+  <nav class="links" aria-label="Main"><a href="#types">33 Cancers</a><a href="#story">How it works</a><a href="#results">Results</a><a href="#doctors">For doctors</a></nav>
+  <button class="dots" aria-label="Menu" aria-expanded="false" aria-controls="panel"><i></i><i></i><i></i><i></i></button>
+</header>
+<div class="panel" id="panel" hidden>
+  <nav aria-label="Menu"><a href="#types">33 Cancers</a><a href="#story">How it works</a><a href="#results">Results</a><a href="#doctors">For doctors</a></nav>
+</div>
+
+<canvas class="cell" aria-hidden="true"></canvas>
+
+<main id="top">
+  <section class="hero" data-ink="light">
+    <div class="reads back" aria-hidden="true"></div>
+    <h1 class="giant"><span>Read the</span><span>genes.</span></h1>
+    <div class="reads front" aria-hidden="true"></div>
+    <div class="intro">
+      <p>A genetic algorithm and an attention model name 33 cancers from 17,947 genes.</p>
+      <a class="go" href="#types">See the 33 cancers <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="tiny">3D cell and sequence strips drawn by code</p>
+  </section>
+
+  <section class="types" id="types" aria-label="Cancer types">
+    <div class="tinner">
+      <h2 class="name" aria-live="polite"><span class="line"></span></h2>
+      <dl class="facts">
+        <div><dt>Full name</dt><dd id="f-full"></dd></div>
+        <div><dt>Where it grows</dt><dd id="f-where"></dd></div>
+        <div><dt>Found by the model</dt><dd id="f-recall"></dd></div>
+        <div><dt>Right when it says so</dt><dd id="f-prec"></dd></div>
+      </dl>
+      <p class="src">SAINT, validation set. <span id="f-n"></span> test samples of this type.</p>
+      <div class="variants" role="radiogroup" aria-label="Pick a cancer type"></div>
+      <p class="hint">All 33 types. The cell and the page take each tissue's colour.</p>
+    </div>
+  </section>
+
+
+  <section class="inside band" id="story" aria-label="How it works: from cell to gene counts">
+    <div class="stage">
+      <canvas class="dna" aria-hidden="true"></canvas>
+      <div class="caps" aria-live="polite">
+        <p class="cap" data-at="0">Every cell keeps its DNA inside the nucleus.</p>
+        <p class="cap" data-at=".3">DNA is a long code. A gene is one stretch of it.</p>
+        <p class="cap" data-at=".46">To use a gene, the cell copies it into RNA.</p>
+        <p class="cap" data-at=".74">Busy genes make many copies. Quiet genes make few.</p>
+        <p class="cap" data-at=".9">RNA-Seq counts the copies. The counts for 17,947 genes are what the model reads.</p>
+      </div>
+      <ol class="ticks" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+      <p class="tiny2">DNA, RNA polymerase and RNA drawn by code. Base colours: A pink, T cream, G violet, C coral, U pale cream.</p>
+    </div>
+  </section>
+
+  <section class="genes band" id="genes" data-ink="dark" aria-label="Picking the genes">
+    <div class="gstage">
+      <h2 class="big roll">Keep the genes<br>that matter.</h2>
+      <p class="lead">The data starts as 239,323 exon readings per sample, summed into 17,947 genes. A genetic algorithm then tries sets of genes, keeps the sets that sort the cancers best, mixes them and tries again.</p>
+      <div class="bar"><canvas class="barcode" aria-label="Each line is one gene. Lines go dark as the search drops them." role="img"></canvas></div>
+      <div class="gmeta"><span class="count">17,947 genes</span><span class="gen">Before the search</span><span class="gset">Population 10 · 5 generations · mutation 0.1</span></div>
+      <p class="fine2">Each line is one gene. Which lines go dark is drawn here for show; the count kept is from the project.</p>
+    </div>
+  </section>
+
+  <section class="model band" data-ink="dark" aria-label="The model">
+    <ol class="flow">
+      <li><b>17,947</b><span>genes per sample, from 10,459 samples (9,732 tumour, 727 normal)</span></li>
+      <li><b>8,971</b><span>genes kept by the genetic algorithm</span></li>
+      <li><b>SAINT</b><span>an attention model reads them and names one of 33 cancer types. A second model says tumour or normal.</span></li>
+    </ol>
+  </section>
+
+  <section class="nums band" id="results" data-hb="#5A1834" aria-label="Results">
+    <h2 class="big roll">How often<br>it gets it right.</h2>
+    <div class="stats">
+      <div><b>98.8%</b><span>tumour or normal, right</span><small>SAINT, held-out test split, 2,092 samples</small></div>
+      <div><b>91.8%</b><span>cancer type, right</span><small>TabNet, held-out test split</small></div>
+      <div><b>95.6%</b><span>cancer type, right</span><small>SAINT, validation set, not a test set</small></div>
+    </div>
+    <h3 class="h3">Found by the model, per cancer type</h3>
+    <p class="sub">Out of each type's samples, how many the model named correctly. SAINT, validation set. Hover or tab to a row for details.</p>
+    <div class="chart" role="group" aria-label="Recall per cancer type"></div>
+    <details class="tbl"><summary>See as a table</summary><div class="tblwrap"></div></details>
+  </section>
+
+  <section class="trust band" id="trust" aria-label="How far to trust it">
+    <h2 class="big roll">How far<br>to trust it.</h2>
+    <ul class="checks">
+      <li><b>95.6%</b><p>SAINT's cancer-type score comes from the validation set, the data used to choose the best training round. That flatters it. The test-set score for cancer type is TabNet's 91.8%.</p></li>
+      <li><b>2 of 21</b><p>Rectal tumours named correctly. Most of the rest were called colon cancer, its next-door neighbour in the gut.</p></li>
+      <li><b>9</b><p>Bile duct samples in the check. The model found 56% of them. With so few samples, small types give shaky numbers.</p></li>
+      <li><b>1 in 10</b><p>Normal tissue samples called tumour by the tumour-or-normal model (normal recall 0.90).</p></li>
+      <li><b>Y</b><p>For breast cancer, two of the genes the model leans on most, KDM5D and UTY, sit on the Y chromosome. The model may partly be telling samples apart by sex, not by cancer.</p></li>
+      <li><b>1 source</b><p>Every sample comes from TCGA. The model has not been tried on another hospital's data or on new patients.</p></li>
+    </ul>
+  </section>
+
+  <section class="docs band" id="doctors" data-ink="dark" aria-label="For doctors">
+    <h2 class="big roll">For doctors.</h2>
+    <div class="pills" role="tablist" aria-label="What this is">
+      <button role="tab" aria-selected="true">What it is</button><button role="tab" aria-selected="false">What it is not</button>
+      <span class="over" aria-hidden="true"><span>What it is</span><span>What it is not</span></span>
+    </div>
+    <div class="pane"><ul><li>A research model that names a tumour's tissue type from RNA-Seq gene counts.</li><li>Trained and scored on TCGA, a public cancer genome dataset.</li><li>A short list of genes per type that are worth checking in the lab.</li></ul></div>
+    <div class="pane" hidden><ul><li>Not a diagnosis and not a screening test.</li><li>Not tested in clinic, on new patients, or on another hospital's data.</li><li>The gene lists are not proven biomarkers.</li></ul></div>
+    <div class="look">
+      <div class="lhead">
+        <h3 class="h3">Look up a cancer type</h3>
+        <div class="search"><input type="search" placeholder="Code, name or organ" aria-label="Search cancer types"><button class="sbtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      </div>
+      <div class="lgrid"><div class="results"></div><div class="lookup" aria-live="polite"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot band" id="paper" data-ink="dark">
+  <div class="fmain">
+    <h2 class="fhead">Thirty-three cancers.<br>One table of genes.</h2>
+    <div class="fcols">
+      <div><h3>Explore</h3><a href="#types">33 Cancers</a><a href="#story">How it works</a><a href="#results">Results</a><a href="#doctors">For doctors</a></div>
+      <div><h3>The data</h3><p>TCGA Pan-Cancer<br>10,459 samples<br>17,947 genes<br>33 cancer types</p></div>
+      <div><h3>The paper</h3><p>An intelligent gene biomarker identification framework for pan-cancer classification using genetic algorithms and deep learning<br><span class="au">Tiwary, Mutha, Patil, Shanoj, Vankayalapati, Tashev</span><br>[NEED: venue and link]</p></div>
+      <div><h3>Contact</h3><p>[NEED: email]</p></div>
+    </div>
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#ring">RESEARCH DEMO · NOT A MEDICAL TEST · RESEARCH DEMO · NOT A MEDICAL TEST ·</textPath></text></svg>
+      <img id="badge-img" alt="">
+    </div>
+  </div>
+  <p class="note">Research demo, not a medical test. Every number on this site comes from held-out test or validation sets in the project notebooks.</p>
+  <div class="pile">
+    <canvas class="pilecv" aria-hidden="true"></canvas>
+    <p class="word" aria-label="Pan-Cancer"><span>P</span><span>A</span><span>N</span><span>-</span><span>C</span><span>A</span><span>N</span><span>C</span><span>E</span><span>R</span></p>
+  </div>
+  <p class="fine"><span>Site by Daksh Patil</span><span>Cells, letters and pile drawn by code</span></p>
+</footer>
+
+<aside class="card" aria-label="The paper">
+  <img id="card-img" alt="" width="64" height="64">
+  <div><b>The paper</b><span>6 authors · TCGA data</span></div>
+  <a href="#paper">Read</a>
+</aside>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
