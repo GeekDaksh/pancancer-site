@@ -1,4 +1,4 @@
-# Pan-Cancer: read the genes
+# Lakṣaṇa: read the genes
 
 Demo site for the project *An intelligent gene biomarker identification framework for pan-cancer classification using genetic algorithms and deep learning* (Tiwary, Mutha, Patil, Shanoj, Vankayalapati, Tashev).
 

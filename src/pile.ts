@@ -1,4 +1,4 @@
-// Footer pile (Dialed's beans on the wordmark): cells drop onto the giant "PAN-CANCER" letters when the
+// Footer pile (Dialed's beans on the wordmark): cells drop onto the giant "LAKṢAṆA" letters (dots drawn in CSS: the display font has no dot-below letters) when the
 // footer comes into view and settle on top of them. On a mouse, cells roll away from the cursor.
 // With reduced motion the pile is worked out at once and drawn still.
 import Matter from 'matter-js';

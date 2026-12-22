@@ -1,4 +1,6 @@
 @font-face{font-family:Grot;src:url(./fonts/inst.woff2) format("woff2-variations");font-weight:400 700;font-stretch:75% 100%}
+@font-face{font-family:Grot;src:url(./fonts/inst-ext.woff2) format("woff2-variations");font-weight:400 700;font-stretch:75% 100%;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:News;src:url(./fonts/news-ext.woff2) format("woff2-variations");font-weight:200 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Open Sans";src:url(./fonts/open.woff2) format("woff2-variations");font-weight:300 800;font-variation-settings:"wdth" 75 100%}
 @font-face{font-family:News;src:url(./fonts/news.woff2) format("woff2-variations");font-weight:200 800}
 @font-face{font-family:Plex;src:url(./fonts/plex500.woff2) format("woff2");font-weight:500}
@@ -74,8 +76,9 @@ a{color:inherit}
 .note{max-width:40em;font-size:14px;opacity:.75;margin:56px 0 0}
 .pile{position:relative;height:clamp(300px,42vw,620px);margin:0 calc(-1*var(--gut));padding:0 var(--gut);display:flex;align-items:flex-end;touch-action:pan-y}
 .pilecv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.word{margin:0;display:flex;white-space:nowrap;font:600 100px/.8 Grot;font-variation-settings:"wdth" 84;letter-spacing:-.045em;color:#5A1834;text-transform:uppercase;padding-bottom:.02em}
+.word{margin:0;display:flex;white-space:nowrap;font:600 100px/.8 Grot;font-variation-settings:"wdth" 84;letter-spacing:-.045em;color:#5A1834;text-transform:uppercase;padding-bottom:.18em}
 .word span{display:block;flex:none}
+.word .dot{position:relative}.word .dot::after{content:"";position:absolute;left:50%;bottom:-.11em;width:.115em;height:.115em;border-radius:50%;background:currentColor;transform:translateX(-50%)}
 .fine{display:flex;justify-content:space-between;gap:16px;font-size:13px;opacity:.7;margin:14px 0 0}
 body.in-foot .card,body.in-types .card{transform:translateY(160%)}
 body.in-foot .top{color:#2A1220}body.in-foot .dots i{background:#2A1220}
