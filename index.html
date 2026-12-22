@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lakṣaṇa: read the genes</title>
+<title>Vaṃśāṇu: read the genes</title>
 <meta name="claude:search" content="A colourful scrolling demo for a pan-cancer gene classifier: a living 3D cell, drawn like a stained cell under a microscope, floats over huge capital letters; further down, a scroll story dives into the nucleus where a DNA helix is copied into RNA, then gene, result and trust sections, sequencing-read strips drift past, and picking a cancer type floods the section in that tissue's colour while the title rolls to the new name. The footer piles little cells on a giant wordmark. Styled like a premium product launch page.">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="theme-color" content="#5A1834">
-<meta property="og:title" content="Lakṣaṇa: read the genes">
+<meta property="og:title" content="Vaṃśāṇu: read the genes">
 <meta property="og:description" content="Research demo: a genetic algorithm and an attention model name 33 cancer types from gene expression. Not a medical test.">
 <meta name="description" content="Research demo: a genetic algorithm and an attention model name 33 cancer types from gene expression. Not a medical test.">
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="#top" lang="sa-Latn">Lakṣaṇa</a>
+  <a class="logo" href="#top" lang="sa-Latn">Vaṃśāṇu</a>
   <nav class="links" aria-label="Main"><a href="#types">33 Cancers</a><a href="#story">How it works</a><a href="#results">Results</a><a href="#doctors">For doctors</a></nav>
   <button class="dots" aria-label="Menu" aria-expanded="false" aria-controls="panel"><i></i><i></i><i></i><i></i></button>
 </header>
@@ -132,8 +132,7 @@
     <div class="fcols">
       <div><h3>Explore</h3><a href="#types">33 Cancers</a><a href="#story">How it works</a><a href="#results">Results</a><a href="#doctors">For doctors</a></div>
       <div><h3>The data</h3><p>TCGA Pan-Cancer<br>10,459 samples<br>17,947 genes<br>33 cancer types</p></div>
-      <div><h3>The paper</h3><p>An intelligent gene biomarker identification framework for pan-cancer classification using genetic algorithms and deep learning<br><span class="au">Tiwary, Mutha, Patil, Shanoj, Vankayalapati, Tashev</span><br>[NEED: venue and link]</p></div>
-      <div><h3>Contact</h3><p>[NEED: email]</p></div>
+      <div class="paper"><h3>The paper</h3><p><a class="plink" href="https://ieeexplore.ieee.org/document/11621848" target="_blank" rel="noopener">An intelligent gene biomarker identification framework for pan-cancer classification using genetic algorithms and deep learning</a><span class="au">Tiwary, Mutha, Patil, Shanoj, Vankayalapati, Tashev</span><span class="venue">IEEE ICBCB 2026 · 14th International Conference on Bioinformatics and Computational Biology</span></p></div>
     </div>
     <div class="badge" aria-hidden="true">
       <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
@@ -144,15 +143,16 @@
   <p class="note">Research demo, not a medical test. Every number on this site comes from held-out test or validation sets in the project notebooks.</p>
   <div class="pile">
     <canvas class="pilecv" aria-hidden="true"></canvas>
-    <p class="word" aria-label="Lakṣaṇa"><span>L</span><span>A</span><span>K</span><span class="dot">S</span><span>A</span><span class="dot">N</span><span>A</span></p>
+    <p class="word" aria-label="Vaṃśāṇu"><span>V</span><span>A</span><span>Ṃ</span><span>Ś</span><span>Ā</span><span>Ṇ</span><span>U</span></p>
+    <p class="deva" lang="hi" aria-hidden="true">वंशाणु</p>
   </div>
-  <p class="fine"><span>Lakṣaṇa (लक्षण) is Sanskrit for a sign or marker. Site by Daksh Patil</span><span>Cells, letters and pile drawn by code</span></p>
+  <p class="fine"><span>Vaṃśāṇu (वंशाणु) means gene: from Sanskrit vaṃśa, lineage, and aṇu, particle. Site by Daksh Patil</span><span>Cells, letters and pile drawn by code</span></p>
 </footer>
 
 <aside class="card" aria-label="The paper">
   <img id="card-img" alt="" width="64" height="64">
-  <div><b>The paper</b><span>6 authors · TCGA data</span></div>
-  <a href="#paper">Read</a>
+  <div><b>The paper</b><span>IEEE ICBCB 2026 · 6 authors</span></div>
+  <a href="https://ieeexplore.ieee.org/document/11621848" target="_blank" rel="noopener">Read</a>
 </aside>
 <script type="module" src="/src/main.ts"></script>
 </body>

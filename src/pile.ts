@@ -20,10 +20,16 @@ export function createPile(wrap: HTMLElement, word: HTMLElement, cv: HTMLCanvasE
     W = wrap.clientWidth; H = wrap.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     Composite.clear(engine.world, false); cells.length = 0; dropped = false;
     const box = wrap.getBoundingClientRect(), fs = parseFloat(word.style.fontSize);
+    // rest the cells on each letter's real outline top (accents included), measured from the font itself
+    const ws = getComputedStyle(word), mctx = document.createElement('canvas').getContext('2d')!;
+    mctx.font = `${ws.fontWeight} ${fs}px ${ws.fontFamily}`;
+    const lh = parseFloat(ws.lineHeight) || fs, ref = mctx.measureText('H');
+    const asc = ref.fontBoundingBoxAscent ?? fs * 0.8, desc = ref.fontBoundingBoxDescent ?? fs * 0.2;
     for (const sp of Array.from(word.children) as HTMLElement[]) {
-      const b = sp.getBoundingClientRect(), hy = sp.textContent === '-';
-      const top = b.top - box.top + fs * (hy ? 0.36 : 0.06), bot = b.bottom - box.top - fs * (hy ? 0.38 : 0.02);
-      Composite.add(engine.world, Bodies.rectangle(b.left - box.left + b.width / 2, (top + bot) / 2, b.width * 0.94, Math.max(6, bot - top), { isStatic: true, friction: 0.9 }));
+      const b = sp.getBoundingClientRect(), m = mctx.measureText(sp.textContent || '');
+      const baseline = b.top - box.top + parseFloat(getComputedStyle(sp).paddingTop || '0') + (lh - (asc + desc)) / 2 + asc;
+      const top = baseline - m.actualBoundingBoxAscent, bot = baseline;
+      Composite.add(engine.world, Bodies.rectangle(b.left - box.left + b.width / 2, (top + bot) / 2, b.width * 0.9, Math.max(6, bot - top), { isStatic: true, friction: 0.9 }));
     }
     Composite.add(engine.world, [
       Bodies.rectangle(W / 2, H + 30, W * 2, 60, { isStatic: true }),

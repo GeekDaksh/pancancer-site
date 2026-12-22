@@ -1,3 +1,6 @@
+@font-face{font-family:Yatra;src:url(./fonts/yatra.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Yatra;src:url(./fonts/yatra-ext.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:Yatra;src:url(./fonts/yatra-deva.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+25CC,U+A8E0-A8FF}
 @font-face{font-family:Grot;src:url(./fonts/inst.woff2) format("woff2-variations");font-weight:400 700;font-stretch:75% 100%}
 @font-face{font-family:Grot;src:url(./fonts/inst-ext.woff2) format("woff2-variations");font-weight:400 700;font-stretch:75% 100%;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:News;src:url(./fonts/news-ext.woff2) format("woff2-variations");font-weight:200 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -14,7 +17,7 @@ a{color:inherit}
 
 /* header: serif logo left, four links right (Dialed); dot icon + drop panel on phones (Koèsia) */
 .top{position:fixed;inset:0 0 auto;z-index:20;transition:background-color 300ms ease,color 300ms ease;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut)}
-.logo{font:500 26px/1 News;font-variation-settings:"opsz" 36;letter-spacing:-.02em;text-decoration:none}
+.logo{font:400 27px/1 Yatra;letter-spacing:.01em;text-decoration:none}
 .links{display:flex;gap:30px}.links a{text-decoration:none;font-size:15px;opacity:.92}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .dots{display:none;width:44px;height:44px;border:0;background:none;padding:12px;cursor:pointer;position:relative}
 .dots i{position:absolute;width:7px;height:7px;background:var(--ink);border-radius:4px;transition:transform 260ms var(--ease),width 260ms var(--ease),left 260ms var(--ease)}
@@ -63,22 +66,29 @@ a{color:inherit}
 
 /* footer: warm paper, serif heading, columns, a turning badge, and cells piled on a giant wordmark (Dialed) */
 .foot{position:relative;z-index:5;background:var(--paper);color:#2A1220;padding:110px var(--gut) 18px;overflow:clip}
-.fmain{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:48px;align-items:start}
+.fmain{display:grid;grid-template-columns:1fr auto;gap:40px 48px;align-items:start}
+.fmain .fcols{grid-column:1/-1;border-top:1px solid rgba(42,18,32,.18);padding-top:28px}
 .fhead{margin:0;font:400 clamp(34px,3.6vw,56px)/1.05 News;font-variation-settings:"opsz" 60;letter-spacing:-.02em}
-.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.fcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.4fr);gap:40px}
+.fcols .plink{display:block;padding:0;font:400 clamp(20px,1.7vw,26px)/1.25 News;font-variation-settings:"opsz" 30;letter-spacing:-.01em;text-decoration:none;max-width:30em}
+.fcols .plink:hover{text-decoration:underline;text-underline-offset:4px}
+.fcols .plink::after{content:" ↗";font-size:.8em}
+.fcols .paper .au{display:block;margin-top:12px;font-size:15px;opacity:.8}
+.fcols .paper .venue{display:block;margin-top:6px;font:500 12px/1.5 Plex;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
 .fcols h3{margin:0 0 10px;font:500 12px/1 Plex;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
 .fcols a{display:block;font-size:16px;text-decoration:none;padding:3px 0}.fcols a:hover{text-decoration:underline;text-underline-offset:4px}
 .fcols p{margin:0;font-size:16px}
-.badge{position:relative;width:150px;height:150px}
+.badge{position:relative;width:150px;height:150px;grid-row:1;grid-column:2}
 .badge svg{width:100%;height:100%;animation:spin 22s linear infinite;fill:#5A1834;font:500 13.2px Plex;letter-spacing:.06em}
 .badge img{position:absolute;inset:34px;width:82px;height:82px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .note{max-width:40em;font-size:14px;opacity:.75;margin:56px 0 0}
 .pile{position:relative;height:clamp(300px,42vw,620px);margin:0 calc(-1*var(--gut));padding:0 var(--gut);display:flex;align-items:flex-end;touch-action:pan-y}
+.deva{position:absolute;right:var(--gut);top:24px;margin:0;font:400 clamp(40px,5vw,84px)/1 Yatra;color:#5A1834;opacity:.9;z-index:1}
 .pilecv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.word{margin:0;display:flex;white-space:nowrap;font:600 100px/.8 Grot;font-variation-settings:"wdth" 84;letter-spacing:-.045em;color:#5A1834;text-transform:uppercase;padding-bottom:.18em}
+.word{margin:0;display:flex;white-space:nowrap;font:400 100px/.95 Yatra;letter-spacing:0;color:#5A1834;padding:.12em 0 .04em}
 .word span{display:block;flex:none}
-.word .dot{position:relative}.word .dot::after{content:"";position:absolute;left:50%;bottom:-.11em;width:.115em;height:.115em;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+
 .fine{display:flex;justify-content:space-between;gap:16px;font-size:13px;opacity:.7;margin:14px 0 0}
 body.in-foot .card,body.in-types .card{transform:translateY(160%)}
 body.in-foot .top{color:#2A1220}body.in-foot .dots i{background:#2A1220}
@@ -150,8 +160,8 @@ body.ink-dark .top{color:#2A1220}body.ink-dark .dots i{background:#2A1220}
 /* trust: warm slide-glass grey */
 .trust{background:#2B2326;padding:130px var(--gut) 120px}
 .checks{list-style:none;margin:60px 0 0;padding:0;max-width:1100px}
-.checks li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:baseline;padding:26px 0;border-top:1px solid rgba(255,244,246,.2)}
-.checks b{font:600 clamp(40px,4.6vw,72px)/1 Grot;font-variation-settings:"wdth" 84;letter-spacing:-.03em;color:#F4B9CB}
+.checks li{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:40px;align-items:center;padding:30px 0;border-top:1px solid rgba(255,244,246,.2)}
+.checks b{font:600 clamp(40px,4.2vw,64px)/1 Grot;font-variation-settings:"wdth" 84;letter-spacing:-.025em;color:#F4B9CB;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 .checks p{margin:0;font-size:18px;max-width:36em}
 
 /* doctors: pale haematoxylin paper */
@@ -185,7 +195,7 @@ body.ink-dark .top{color:#2A1220}body.ink-dark .dots i{background:#2A1220}
 .lookup .genes li{font:500 13px Plex;background:#ECE6F2;border-radius:4px;padding:6px 10px}
 .warn{font-size:14px;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(34,20,46,.15)}
 .au{display:block;opacity:.75;font-size:14px;margin-top:6px}
-.fcols div:nth-child(3) p{font-size:14px}
+
 
 /* sticky card (Dialed's product card) */
 .card{transition:transform 300ms var(--ease);position:fixed;right:var(--gut);bottom:var(--gut);z-index:12;display:flex;align-items:center;gap:14px;background:var(--paper);color:#2A1220;padding:8px 16px 8px 8px;border-radius:8px;box-shadow:0 18px 40px -16px rgba(0,0,0,.55)}
@@ -210,8 +220,8 @@ body.ink-dark .top{color:#2A1220}body.ink-dark .dots i{background:#2A1220}
   .caps{bottom:16vh}.ticks{bottom:calc(16vh - 30px)}.tiny2{left:var(--gut);text-align:left}
   .axis{left:56px}.row .code{width:56px}.tip{left:56px}
   .gstage{padding-top:90px;gap:16px}.lead{font-size:16px}
-  .fmain{grid-template-columns:1fr;gap:36px}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .badge{position:absolute;right:var(--gut);top:36px;width:104px;height:104px}.badge img{inset:24px;width:56px;height:56px}
+  .fmain{grid-template-columns:1fr;gap:36px}.fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.fcols .paper{grid-column:1/-1}
+  .badge{grid-row:auto;grid-column:auto;width:104px;height:104px}.badge img{inset:24px;width:56px;height:56px}
   .fhead{max-width:8em}
   .fine{flex-direction:column;gap:4px}
   .card{left:var(--gut);right:var(--gut);bottom:14px}
